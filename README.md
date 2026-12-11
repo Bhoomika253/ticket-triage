@@ -94,15 +94,4 @@ AI-drafted replies should be reviewed by an agent before sending.
 
 **Model:** gemini-3.5-flash-lite
 
-### Evaluation Scores *(update with your run)*
 
-- **Dataset:** `data/test_labeled.csv` (`<N>` tickets)
-- **Model:** `gemini-3.8-flash`
-
-| Field | Correct / Total | Accuracy |
-| :--- | :--- | :--- |
-| `category` | `<X>/<N>` | `<XX.X>%` |
-| `priority` | `<X>/<N>` | `<XX.X>%` |
-| `sentiment` | `<X>/<N>` | `<XX.X>%` |
-| `team` | `<X>/<N>` | `<XX.X>%` |
-| **Exact Match (all 4 fields)** | `<X>/<N>` | `<XX.X>%` |
