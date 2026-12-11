@@ -1,0 +1,21 @@
+id,subject,body,category,priority,sentiment,team
+1,Charged twice,Money was deducted two times for one pizza order,Billing,P2,Neutral,Payments
+2,Hacked account,Someone changed my password and made payments I never made,Account,P1,Frustrated,Account Support
+3,Cart crash,The app closes every time I open my cart,Bug report,P3,Neutral,Engineering
+4,Change email,How can I change the email on my account?,Account,P4,Neutral,Account Support
+5,Great service,My parcel came early. Thank you so much!,Other,P4,Positive,General Support
+6,Refund pending,I returned my shoes ten days ago and still have no refund,Billing,P2,Frustrated,Payments
+7,OTP missing,I am not getting the OTP so I cannot log in,Account,P2,Neutral,Account Support
+8,Cold food,My burger arrived cold and the fries were missing,Other,P3,Frustrated,General Support
+9,Site down,Nobody in our office can load your payment page,Bug report,P1,Neutral,Engineering
+10,Coupon failed,The discount code shows an error at checkout,Bug report,P3,Neutral,Engineering
+11,Delivery area,Do you deliver to Whitefield?,Other,P4,Neutral,General Support
+12,Account locked,My account got locked and I need to pay a bill today,Account,P2,Frustrated,Account Support
+13,Dark mode,It would be nice to have dark mode in the app,Other,P4,Neutral,General Support
+14,Unknown debit,There is a charge on my card that I do not recognise,Billing,P1,Neutral,Payments
+15,Wrong item,I ordered a blue shirt but received a red one,Other,P3,Neutral,General Support
+16,Slow search,Search takes very long to show results,Bug report,P3,Neutral,Engineering
+17,Invoice needed,Please send the GST invoice for my last order,Billing,P4,Neutral,Payments
+18,Delete account,I want to close my account permanently,Account,P4,Neutral,Account Support
+19,Data leak,I can see another customer's address on my profile,Bug report,P1,Neutral,Engineering
+20,Late order,Worst experience. My order is two hours late,Other,P3,Frustrated,General Support

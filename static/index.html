@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Triage Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Ticket Triage Assistant</h1>
+        <p class="subtitle">AI-powered ticket classification, prioritization, routing, and reply drafting</p>
+      </div>
+      <div id="healthBadge" class="health-badge">Checking configuration...</div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section class="input-grid">
+      <article class="card">
+        <h2>Paste Single Ticket</h2>
+        <form id="singleTicketForm">
+          <div class="form-group">
+            <label for="ticketSubject">Subject <span class="muted">(optional)</span></label>
+            <input
+              id="ticketSubject"
+              name="subject"
+              type="text"
+              maxlength="200"
+              placeholder="e.g., Double charge on my order #4821"
+            />
+          </div>
+          <div class="form-group">
+            <label for="ticketBody">Ticket Message <span class="required">*</span></label>
+            <textarea
+              id="ticketBody"
+              name="body"
+              rows="5"
+              maxlength="2000"
+              required
+              placeholder="Paste customer support message here (max 2000 characters total)..."
+            ></textarea>
+            <div class="char-counter-row">
+              <span id="charCount" class="char-count">0 / 2000 characters</span>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button id="submitSingleBtn" type="submit" class="btn btn-primary">Triage Ticket</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card">
+        <h2>Batch CSV &amp; Sample Data</h2>
+        <p class="muted small-text">
+          Upload a UTF-8 CSV file with columns <code>id, subject, body</code>. Failed tickets are reported individually without stopping the batch.
+        </p>
+        <form id="csvUploadForm" class="csv-form">
+          <div class="form-group">
+            <label for="csvFileInput">CSV File</label>
+            <input id="csvFileInput" type="file" accept=".csv" required />
+          </div>
+          <div class="form-actions">
+            <button id="uploadCsvBtn" type="submit" class="btn btn-primary">Upload &amp; Triage CSV</button>
+          </div>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="sample-box">
+          <p class="muted small-text">
+            Or run triage on the bundled 35 realistic fast food, e-commerce, and fintech tickets:
+          </p>
+          <button id="loadSampleBtn" type="button" class="btn btn-secondary">
+            Load sample tickets
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <div id="statusBanner" class="status-banner hidden" role="status" aria-live="polite"></div>
+
+    <section class="charts-grid">
+      <article class="card chart-card">
+        <h2>Ticket Volume by Category</h2>
+        <div class="chart-wrap">
+          <canvas id="categoryChart"></canvas>
+        </div>
+      </article>
+      <article class="card chart-card">
+        <h2>Ticket Volume by Priority</h2>
+        <div class="chart-wrap">
+          <canvas id="priorityChart"></canvas>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <div class="table-header">
+        <div>
+          <h2>Triaged Tickets <span id="ticketCountBadge" class="count-badge">0</span></h2>
+        </div>
+        <div class="filters-bar">
+          <div class="filter-item">
+            <label for="filterCategory">Category</label>
+            <select id="filterCategory">
+              <option value="">All Categories</option>
+              <option value="Billing">Billing</option>
+              <option value="Bug report">Bug report</option>
+              <option value="Account">Account</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="filterPriority">Priority</label>
+            <select id="filterPriority">
+              <option value="">All Priorities</option>
+              <option value="P1">P1</option>
+              <option value="P2">P2</option>
+              <option value="P3">P3</option>
+              <option value="P4">P4</option>
+            </select>
+          </div>
+          <div class="filter-item">
+            <label for="filterTeam">Team</label>
+            <select id="filterTeam">
+              <option value="">All Teams</option>
+              <option value="Payments">Payments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Account Support">Account Support</option>
+              <option value="General Support">General Support</option>
+            </select>
+          </div>
+          <button id="resetFiltersBtn" type="button" class="btn btn-ghost">Reset</button>
+        </div>
+      </div>
+
+      <div class="table-scroll">
+        <table class="results-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Ticket</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Sentiment</th>
+              <th>Team</th>
+              <th>Drafted Reply</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ticketsTableBody">
+            <tr>
+              <td colspan="8" class="empty-cell">No triaged tickets yet. Submit a ticket or load sample tickets above.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
